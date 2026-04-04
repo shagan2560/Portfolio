@@ -234,7 +234,7 @@ export default function ShagandeepPortfolio() {
               variants={fadeUp}
             >
               {[
-                ["3+", "Projects Built"],
+                ["2+", "Projects Built"],
                 ["6 Months", "Internship Experience"],
                 ["MERN", "Core Focus"],
               ].map(([value, label]) => (
