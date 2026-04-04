@@ -44,7 +44,7 @@ const skills = [
   "Vercel",
   "Problem Solving",
   "Teamwork",
-  "Tailwind"
+  "Tailwind",
 ];
 
 const projects = [
@@ -54,21 +54,18 @@ const projects = [
     description:
       "Built a full-stack MERN task manager with secure JWT authentication, task CRUD operations, and smooth frontend-backend communication.",
     stack: ["MongoDB", "Express", "React", "Node.js", "JWT", "Axios"],
+    href: "https://task-manager-frontend-nu-lilac.vercel.app",
   },
+
   {
-    title: "TODO Application",
-    icon: Code2,
-    description:
-      "Developed a responsive todo application with JWT-based user access and complete CRUD functionality to create, update, delete, and manage tasks.",
-    stack: ["MongoDB", "Express.js", "React.js", "JWT"],
-  },
-  {
-    title: "Blog Website",
+    title: "SE Laptop Website",
     icon: Globe,
     description:
-      "Created a full-stack blog website with React on the frontend and Node.js with Express on the backend, including RESTful APIs for dynamic content rendering.",
+      "Created a full-stack Laptop website with React on the frontend and Node.js with Express on the backend, including RESTful APIs for dynamic content rendering.",
     stack: ["React", "Node.js", "Express", "REST API"],
+    href: "https://selaptop.vercel.app",
   },
+
 ];
 
 const experience = [
@@ -265,19 +262,19 @@ export default function ShagandeepPortfolio() {
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/90 p-8 shadow-2xl">
                 <div className="flex items-center gap-5">
                   <div className="relative">
-  <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-400 to-blue-500 blur opacity-60"></div>
+                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-400 to-blue-500 blur opacity-60"></div>
 
-  <img
-    src={profileImg}
-    alt="Shagandeep"
-    className="relative h-24 w-24 rounded-3xl object-cover border-2 border-white shadow-lg"
-  />
-</div>
+                    <img
+                      src={profileImg}
+                      alt="Shagandeep"
+                      className="relative h-24 w-24 rounded-3xl border-2 border-white object-cover shadow-lg"
+                    />
+                  </div>
                   <div>
                     <h3 className="text-2xl font-bold text-white">
                       Shagandeep Singh
                     </h3>
-                   
+
                     <p className="text-sm text-cyan-400">
                       Frontend + MERN Development
                     </p>
@@ -436,6 +433,38 @@ export default function ShagandeepPortfolio() {
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((project, index) => {
               const Icon = project.icon;
+
+              const projectCard = (
+                <Card className="group h-full rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:shadow-2xl cursor-pointer">
+                  <CardContent className="p-7">
+                    <div className="flex items-center justify-between">
+                      <div className="rounded-2xl bg-cyan-400/10 p-3 text-cyan-400">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <ExternalLink className="h-5 w-5 text-slate-500 transition group-hover:text-cyan-400" />
+                    </div>
+
+                    <h3 className="mt-6 text-2xl font-semibold text-white">
+                      {project.title}
+                    </h3>
+                    <p className="mt-4 leading-7 text-slate-300">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {project.stack.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+
               return (
                 <motion.div
                   key={project.title}
@@ -443,35 +472,20 @@ export default function ShagandeepPortfolio() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.12 }}
+                  className="h-full"
                 >
-                  <Card className="group h-full rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:shadow-2xl">
-                    <CardContent className="p-7">
-                      <div className="flex items-center justify-between">
-                        <div className="rounded-2xl bg-cyan-400/10 p-3 text-cyan-400">
-                          <Icon className="h-6 w-6" />
-                        </div>
-                        <ExternalLink className="h-5 w-5 text-slate-500 transition group-hover:text-cyan-400" />
-                      </div>
-
-                      <h3 className="mt-6 text-2xl font-semibold text-white">
-                        {project.title}
-                      </h3>
-                      <p className="mt-4 leading-7 text-slate-300">
-                        {project.description}
-                      </p>
-
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {project.stack.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block h-full"
+                    >
+                      {projectCard}
+                    </a>
+                  ) : (
+                    projectCard
+                  )}
                 </motion.div>
               );
             })}
@@ -599,14 +613,14 @@ export default function ShagandeepPortfolio() {
                 </div>
 
                 <a
-                  href="https://github.com/yourusername"
+                  href="https://github.com/shagan2560"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 transition hover:border-cyan-400/40 hover:bg-cyan-400/10"
                 >
                   <Globe className="h-5 w-5 text-cyan-400" />
                   <span className="text-slate-200">
-                    github.com/yourusername
+                    github.com/shagan2560
                   </span>
                 </a>
               </div>
